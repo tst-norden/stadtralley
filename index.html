@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stadtrallye Norden – Ostfriesland</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Crimson+Pro:wght@300;400;600&display=swap');
+
+  :root {
+    --ink: #1a1208;
+    --parchment: #f5ead6;
+    --aged: #e8d5b0;
+    --rust: #8b3a1a;
+    --gold: #b8860b;
+    --sea: #2c5f6e;
+    --sea-light: #4a8fa3;
+    --muted: #6b5c42;
+    --green: #2d6a4f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    text-align: center;
+    border: 3px double var(--rust);
+    padding: 36px 32px 28px;
+    margin-bottom: 36px;
+    position: relative;
+    background: linear-gradient(180deg, #fdf6e8 0%, var(--parchment) 100%);
+  }
+  header::before, header::after {
+    content: '❧';
+    font-size: 1.4rem;
+    color: var(--gold);
+    position: absolute;
+    top: 12px;
+  }
+  header::before { left: 16px; }
+  header::after  { right: 16px; transform: scaleX(-1); }
+
+  .kicker {
+    font-size: 0.82rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--sea);
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  h1 span { font-style: italic; color: var(--rust); }
+  .subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 8px;
+  }
+
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    color: var(--gold);
+    font-size: 1.1rem;
+  }
+  .rule::before, .rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .intro {
+    background: linear-gradient(135deg, #fef9ef, #f0e4c8);
+    border-left: 4px solid var(--sea);
+    padding: 18px 22px;
+    margin-bottom: 36px;
+    font-size: 0.95rem;
+    color: var(--muted);
+    border-radius: 0 6px 6px 0;
+  }
+  .intro strong { color: var(--sea); }
+
+  .legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+    font-size: 0.83rem;
+  }
+  .badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+  }
+  .badge-schauen  { background: #d4edda; color: #1a5c32; border: 1px solid #a8d5b5; }
+  .badge-zaehlen  { background: #dce8f5; color: #1a3c6e; border: 1px solid #a8c4e8; }
+  .badge-schaetzen{ background: #fff3cd; color: #7a5c00; border: 1px solid #e8d48a; }
+  .badge-lesen    { background: #f8d7da; color: #7a1a24; border: 1px solid #e8a8b0; }
+
+  .section-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--rust);
+    margin: 52px 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--rust), transparent);
+  }
+
+  .station-location {
+    font-size: 0.82rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .station-location::before { content: '📍'; font-size: 0.9rem; }
+
+  .station {
+    margin-bottom: 22px;
+    border: 1px solid #d4bc8a;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fdf8ef;
+    box-shadow: 2px 4px 12px rgba(100,70,20,0.07);
+  }
+
+  .station-header {
+    background: linear-gradient(90deg, var(--sea) 0%, var(--sea-light) 100%);
+    color: #fff;
+    padding: 11px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .station-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    min-width: 28px;
+    opacity: 0.85;
+  }
+  .station-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .station-tag {
+    margin-left: auto;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .tag-schauen  { background: rgba(100,220,130,0.25); color: #c8ffe0; }
+  .tag-zaehlen  { background: rgba(100,180,255,0.25); color: #c8e8ff; }
+  .tag-schaetzen{ background: rgba(255,220,80,0.25);  color: #fff8c8; }
+  .tag-lesen    { background: rgba(255,140,140,0.25); color: #ffd0d0; }
+
+  .station-body { padding: 16px 20px; }
+
+  .question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.04rem;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.45;
+    font-style: italic;
+  }
+
+  .hint {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-bottom: 13px;
+    padding-left: 13px;
+    border-left: 2px solid var(--aged);
+    font-style: normal;
+  }
+
+  /* ── Antwort-Eingabe ── */
+  .answer-field {
+    width: 100%;
+    border: 1px solid #c9b68a;
+    border-radius: 3px;
+    padding: 7px 10px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    background: #fffbf3;
+    color: var(--ink);
+    resize: none;
+    min-height: 40px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .answer-field:focus { outline: 2px solid var(--sea-light); }
+  .answer-field.locked {
+    background: #f0ead8;
+    color: var(--muted);
+    cursor: not-allowed;
+    border-color: #b8a070;
+  }
+
+  /* ── Button-Zeile ── */
+  .btn-row {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  /* Bestätigen-Button */
+  .confirm-btn {
+    background: var(--sea);
+    border: none;
+    color: #fff;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.86rem;
+    letter-spacing: 0.07em;
+    cursor: pointer;
+    padding: 5px 14px;
+    border-radius: 3px;
+    transition: background 0.18s;
+    text-transform: uppercase;
+  }
+  .confirm-btn:hover { background: var(--sea-light); }
+  .confirm-btn:disabled {
+    background: #c4b89a;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  /* Lösung-Button – gesperrt bis Antwort bestätigt */
+  .answer-toggle {
+    background: none;
+    border: 1px solid #bba880;
+    color: #bba880;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.86rem;
+    letter-spacing: 0.07em;
+    cursor: not-allowed;
+    padding: 5px 13px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    transition: all 0.18s ease;
+  }
+  .answer-toggle.unlocked {
+    border-color: var(--rust);
+    color: var(--rust);
+    cursor: pointer;
+    opacity: 1;
+  }
+  .answer-toggle.unlocked:hover { background: var(--rust); color: #fff; }
+
+  /* Gesperrt-Hinweis */
+  .lock-hint {
+    font-size: 0.78rem;
+    color: #bba880;
+    font-style: italic;
+  }
+  .lock-hint.hidden { display: none; }
+
+  /* Bestätigt-Badge */
+  .confirmed-badge {
+    font-size: 0.78rem;
+    color: var(--green);
+    font-style: italic;
+    display: none;
+  }
+  .confirmed-badge.visible { display: inline; }
+
+  /* Lösung-Box */
+  .answer-box {
+    display: none;
+    margin-top: 12px;
+    background: linear-gradient(135deg, #f9f3e4, #f0e9d4);
+    border: 1px dashed var(--gold);
+    padding: 11px 15px;
+    border-radius: 4px;
+    font-size: 0.94rem;
+    color: var(--sea);
+    animation: fadeIn 0.22s ease;
+  }
+  .answer-box.visible { display: block; }
+  .answer-box strong  { color: var(--rust); }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  footer {
+    margin-top: 60px;
+    text-align: center;
+    border-top: 2px solid var(--aged);
+    padding-top: 26px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  @media print {
+    .confirm-btn, .answer-toggle, .lock-hint, .confirmed-badge { display: none; }
+    .answer-box    { display: none !important; }
+    .answer-field  { border: 1px solid #ccc; min-height: 34px; }
+    body::before   { display: none; }
+    .station       { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div class="kicker">Stadtentdeckung · Ostfriesland</div>
+    <h1>Stadtrallye <span>Norden</span></h1>
+    <div class="subtitle">24 Fragen – nur vor Ort zu beantworten</div>
+    <div class="rule">✦</div>
+    <div class="subtitle" style="font-size:0.88rem;">Alles zu Fuß · Innenstadt &amp; Marktplatz</div>
+  </header>
+
+  <div class="intro">
+    <strong>So funktioniert's:</strong> Schaut genau hin, lest Inschriften, zählt und schätzt. Tippt eure Antwort ins Feld und klickt <em>„Bestätigen"</em> – danach wird die Lösung freigeschaltet. Die Antworten lassen sich nicht googeln: ihr müsst wirklich vor Ort sein!
+  </div>
+
+  <div class="legende">
+    <span class="badge badge-schauen">👁 Schauen &amp; Entdecken</span>
+    <span class="badge badge-zaehlen">🔢 Zählen</span>
+    <span class="badge badge-schaetzen">📐 Schätzen</span>
+    <span class="badge badge-lesen">📜 Lesen &amp; Entziffern</span>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="section-label">I. Start: Fußgängerzone Neuer Weg</div>
+  <div class="station-location">Eingang Neuer Weg · Doornkaat-Flasche</div>
+
+  <!-- 1 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">1</div>
+      <div class="station-title">Die Doornkaat-Flasche</div>
+      <span class="station-tag tag-schaetzen">📐 Schätzen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Am Eingang zur Fußgängerzone „Neuer Weg" steht eine überdimensionale Schnapsflasche. Schätzt ihre Höhe in Metern.</div>
+      <div class="hint">Vergleicht die Flasche mit einer Person, die daneben steht, oder mit einem Stockwerk eines Hauses (ca. 3 m).</div>
+      <textarea class="answer-field" placeholder="Eure Schätzung in Metern …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Die Flasche ist <strong>rund 6 Meter</strong> hoch – also etwa so groß wie ein zweistöckiges Haus. Sie erinnert an den in Norden produzierten Doornkaat-Korn, dessen Brennerei 1806 von dem Niederländer Jan ten Doornkaat Kohlmann gegründet wurde.</div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">2</div>
+      <div class="station-title">Der Samsonsche Speicher</div>
+      <span class="station-tag tag-lesen">📜 Lesen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Im Bereich des Neuen Wegs (bei der Sparkasse, Nr. 71) befindet sich ein sehr alter Speicher – der Samsonsche Speicher. Schaut nach einer Jahreszahl oder einem Hinweis am Gebäude: Aus welchem Jahrhundert stammt er?</div>
+      <div class="hint">Haltet Ausschau nach einer Inschrift, Tafel oder einem Hinweis an der Fassade. Das Gebäude ist deutlich älter als 400 Jahre.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Der Samsonsche Speicher stammt aus dem <strong>16. Jahrhundert</strong> – er ist damit eines der ältesten erhaltenen Gebäude in der Fußgängerzone.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="section-label">II. Osterstraße – Schöninghsches Haus (Nr. 5)</div>
+  <div class="station-location">Osterstraße · vom Marktplatz aus Richtung Osten</div>
+
+  <!-- 3 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">3</div>
+      <div class="station-title">Die Jahreszahl am Eingang</div>
+      <span class="station-tag tag-lesen">📜 Lesen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Am Schöninghschen Haus gibt es eine Sandsteintafel über dem Eingang. Welche Jahreszahl ist dort zu lesen?</div>
+      <div class="hint">Schaut direkt über die Eingangstür. Die Zahl nennt das Baujahr des Hauses.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Die Sandsteintafel zeigt die Jahreszahl <strong>1576</strong> – das Jahr, in dem der Kaufmann Egbert Crayers das Haus errichten ließ.</div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">4</div>
+      <div class="station-title">Herkules am Giebel – wie viele Taten?</div>
+      <span class="station-tag tag-zaehlen">🔢 Zählen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Oben an den Seiten des Giebels befinden sich figürliche Darstellungen aus Sandstein – Szenen aus der griechischen Mythologie. Welche Figur ist zu sehen, und wie viele Szenen könnt ihr zählen?</div>
+      <div class="hint">Tretet weit zurück und schaut in die oberen Giebelbereiche links und rechts. Es ist der bekannteste Held der Antike.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Es sind Szenen aus dem Leben von <strong>Herkules</strong> dargestellt – insgesamt <strong>drei</strong> seiner zwölf Taten. Die Figuren wurden übrigens als Strandgut auf der Insel Juist gefunden und nach Norden verkauft.</div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">5</div>
+      <div class="station-title">Fensterformen am Giebel</div>
+      <span class="station-tag tag-schauen">👁 Schauen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Die Fenster des Schöninghschen Hauses haben eine besondere Form und einen charakteristischen Abschluss aus Sandstein. Wie nennt sich diese Fensterform – und was ziert den oberen Abschluss jedes Fensters?</div>
+      <div class="hint">Schaut genau auf die Fensterrahmen. Sie haben je eine vertikale und eine horizontale Steinleilung. Der Abschluss oben erinnert an ein Meerestier.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Die Fenster sind sogenannte <strong>Kreuzstockfenster</strong> – geteilt durch ein Kreuz aus Stein. Den oberen Abschluss bildet eine <strong>Muschelbekrönung aus Sandstein</strong>.</div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">6</div>
+      <div class="station-title">Verbogene Gurtgesimse</div>
+      <span class="station-tag tag-schauen">👁 Schauen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Die horizontalen Steinbänder (Gurtgesimse) an der Fassade des Hauses verlaufen nicht gerade. Was fällt euch auf – und was verrät euch das über den Untergrund, auf dem das Haus steht?</div>
+      <div class="hint">Schaut genau entlang der horizontalen Steinbänder von links nach rechts. Sind sie wirklich gerade? Ostfriesland ist für seinen besonderen weichen Boden bekannt.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Die Gurtgesimse sind <strong>verbogen und nicht mehr gerade</strong>. Das zeigt, dass sich das Haus seit seinem Bau im weichen <strong>Marschboden</strong> ungleichmäßig gesetzt hat – ein typisches Phänomen in der tiefliegenden ostfriesischen Küstenlandschaft.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="section-label">III. Der Marktplatz</div>
+  <div class="station-location">Zentraler Marktplatz · Norden</div>
+
+  <!-- 7 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">7</div>
+      <div class="station-title">Die Dree Süsters – Hausadressen</div>
+      <span class="station-tag tag-lesen">📜 Lesen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">An der Südseite des Marktplatzes stehen die „Dree Süsters". Welche drei Hausnummern tragen sie – und auf welcher Straße liegen sie?</div>
+      <div class="hint">Schaut an die Hauseingänge oder Schilder der drei Renaissance-Häuser.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Die Dree Süsters tragen die Nummern <strong>Am Markt 12, 13 und 14</strong>.</div>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">8</div>
+      <div class="station-title">Was steckt in den Giebeln?</div>
+      <span class="station-tag tag-schauen">👁 Schauen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">In den Giebeln der Dree Süsters ist je ein besonderes Objekt eingelassen. Was sind das für Gegenstände – und aus welchen Städten stammen sie?</div>
+      <div class="hint">Tretet ein paar Schritte zurück und schaut genau in die oberen Giebeldreiecke. Ihr werdet etwas Rundes entdecken – und die Herkunft verrät die Verbindung zu einem Nachbarland.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">In jedem Giebel ist <strong>ein Delfter Teller</strong> eingelassen. Bei den ersten beiden Häusern stammen sie aus <strong>Delft</strong>, beim dritten Haus (dem 1991 wiederaufgebauten) aus <strong>Harlingen</strong> – beides niederländische Städte, was die enge Handelsverbindung Nordens zu den Niederlanden unterstreicht.</div>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">9</div>
+      <div class="station-title">Echter oder Nachbau?</div>
+      <span class="station-tag tag-schauen">👁 Schauen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Eines der drei Häuser ist kein Original aus dem 17. Jahrhundert, sondern ein Wiederaufbau. Welches ist es – das linke, mittlere oder rechte – und woran könnte man das erkennen?</div>
+      <div class="hint">Schaut die Fassaden und das Mauerwerk genau an. Frische Steine sehen anders aus als solche, die seit Jahrhunderten Regen und Wind ausgesetzt waren.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Das <strong>rechte Haus</strong> wurde 1963 abgerissen und <strong>1991 originalgetreu wiederaufgebaut</strong>. Es ist also noch keine 35 Jahre alt – was sich am gleichmäßigeren, weniger verwitterten Mauerwerk zeigen kann.</div>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">10</div>
+      <div class="station-title">Die Bäume auf dem Marktplatz</div>
+      <span class="station-tag tag-schaetzen">📐 Schätzen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Der Marktplatz ist mit alten Bäumen bepflanzt. Schätzt: Wie alt sind die ältesten Bäume auf dem Marktplatz ungefähr?</div>
+      <div class="hint">Schaut euch die dicksten Stämme an. Alte Bäume wachsen sehr langsam – ein Stammumfang von gut einem Meter entspricht oft mehreren Jahrhunderten.</div>
+      <textarea class="answer-field" placeholder="Eure Schätzung …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Die ältesten Bäume auf dem Marktplatz sind <strong>über 250 Jahre alt</strong> – sie standen also schon, als Norden noch Teil des Heiligen Römischen Reiches war. Das macht sie zu lebendigen Zeitzeugen der Stadtgeschichte.</div>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">11</div>
+      <div class="station-title">Das Polizeikommissariat</div>
+      <span class="station-tag tag-lesen">📜 Lesen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Am Marktplatz steht ein Gebäude, das heute als Polizeikommissariat genutzt wird. Sucht eine Jahreszahl oder ein Schild, das verrät, wie alt das Gebäude ist. Was steht dort?</div>
+      <div class="hint">Schaut nach Hinweistafeln, Inschriften oder Denkmalschildern an der Fassade.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Das Gebäude des Polizeikommissariats stammt aus dem Jahr <strong>1610</strong> – es ist damit über 400 Jahre alt und eines der ältesten noch genutzten Verwaltungsgebäude der Stadt.</div>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">12</div>
+      <div class="station-title">Vossenhus – Name und Nutzung</div>
+      <span class="station-tag tag-schauen">👁 Schauen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Am Marktplatz steht das „Vossenhus". Sucht eine Tafel oder einen Hinweis am Gebäude: Was ist heute darin untergebracht – und was bedeutet der plattdeutsche Name auf Hochdeutsch?</div>
+      <div class="hint">„Voss" ist plattdeutsch für ein bekanntes Waldtier. Ein Schild am Gebäude verrät die heutige Nutzung.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">„Vossenhus" bedeutet auf Hochdeutsch <strong>„Fuchshaus"</strong>. Heute ist darin die <strong>Stadtbibliothek Norden</strong> untergebracht.</div>
+    </div>
+  </div>
+
+  <!-- 13 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">13</div>
+      <div class="station-title">Das Alte Rathaus – wie viele Stockwerke?</div>
+      <span class="station-tag tag-zaehlen">🔢 Zählen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Das Alte Rathaus (heute Teemuseum &amp; Heimatmuseum) hat eine bestimmte Anzahl an Stockwerken. Wie viele sind es – ohne Keller und Turm?</div>
+      <div class="hint">Zählt die Fensterreihen übereinander an der Fassade.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Das Alte Rathaus hat <strong>drei Stockwerke</strong> (Erdgeschoss + zwei Obergeschosse) – plus den historischen Gewölbekeller darunter und einen Turm, der bis zur Spitze begehbar ist.</div>
+    </div>
+  </div>
+
+  <!-- 14 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">14</div>
+      <div class="station-title">Die Mennonitenkirche – Blick nach oben</div>
+      <span class="station-tag tag-schauen">👁 Schauen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Die Mennonitenkirche nahe dem Marktplatz wurde ursprünglich nicht als Kirche gebaut. Schaut euch die Decke im Inneren an: Was fällt euch dort auf?</div>
+      <div class="hint">Falls die Kirche geöffnet ist, lohnt sich ein Blick nach oben – die Decke zeigt etwas Künstlerisches, das in einem normalen Wohnhaus sehr ungewöhnlich wäre.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Die Mennonitenkirche besitzt <strong>kunstvolle historische Deckenmalereien</strong>. Das Gebäude war ursprünglich das Kettlersche Haus – ein Patrizierhaus, erbaut 1662. Die Mennonitengemeinde übernahm es 1795.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="section-label">IV. Der Glockenturm der Ludgerikirche</div>
+  <div class="station-location">Zwischen Marktplatz und Kirchenschiff · vom Marktplatz gut sichtbar</div>
+
+  <!-- 15 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">15</div>
+      <div class="station-title">Bögen am Turm: Rund oder Spitz?</div>
+      <span class="station-tag tag-schauen">👁 Schauen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Die Fassade des Glockenturms zeigt zwei verschiedene Bogenformen. Wo befinden sich die Rundbögen – und wo die Spitzbögen?</div>
+      <div class="hint">Schaut einmal in den unteren Bereich des Turms, dann hinauf in die Giebeldreiecke. Rundbogen = Romanik; Spitzbogen = Gotik.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Im <strong>unteren Bereich</strong> des Turms sind <strong>Rundbögen</strong> zu sehen (romanisch), während die Blendnischen in den <strong>Giebeldreiecken Spitzbögen</strong> zeigen (gotisch). Der Turm entstand im frühen 14. Jahrhundert – genau in der Übergangszeit, die sich so am Bauwerk ablesen lässt.</div>
+    </div>
+  </div>
+
+  <!-- 16 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">16</div>
+      <div class="station-title">Das Glockenspiel – wie viele Glocken?</div>
+      <span class="station-tag tag-zaehlen">🔢 Zählen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Im Glockenturm hängt seit 1992 ein Glockenspiel der niederländischen Glockengießerei Eijsbouts. Aus wie vielen Glocken besteht es?</div>
+      <div class="hint">Eine Informationstafel am oder nahe dem Turm verrät es. Das Glockenspiel erklingt übrigens viermal täglich.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Das Glockenspiel besteht aus <strong>18 Glocken</strong>. Es erklingt viermal täglich für jeweils zwei Minuten – mit jahreszeitlich angepassten Liedern.</div>
+    </div>
+  </div>
+
+  <!-- 17 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">17</div>
+      <div class="station-title">Die Soldatenfigur am Turm</div>
+      <span class="station-tag tag-schauen">👁 Schauen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">An der östlichen Außenwand des Glockenturms befindet sich eine überlebensgroße Figur. Was stellt sie dar, aus welchem Material ist sie – und woran erinnert sie?</div>
+      <div class="hint">Geht einmal um den Turm herum auf die Seite, die zum Wochenmarkt zeigt.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Es handelt sich um eine <strong>überlebensgroße Soldatenfigur aus Eisenklinker</strong>, 1927 vom Berliner Bildhauer Hermann Hosaeus entworfen. Sie erinnert an die <strong>Gefallenen des Ersten Weltkrieges</strong>.</div>
+    </div>
+  </div>
+
+  <!-- 18 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">18</div>
+      <div class="station-title">Was war früher im Turmuntergeschoss?</div>
+      <span class="station-tag tag-lesen">📜 Lesen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Im eingewölbten Untergeschoss des Glockenturms befand sich früher eine wirtschaftliche Einrichtung. Sucht vor Ort nach einem Hinweis: Was war dort?</div>
+      <div class="hint">Eine Infotafel am oder im Turm könnte helfen. Die gesuchte Einrichtung war für den Handel wichtig – man „wog" dort etwas.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Im Untergeschoss des Glockenturms war früher die <strong>Stadtwaage</strong> untergebracht – eine öffentliche Waage, an der Waren beim Handel gewogen wurden. Heute befindet sich dort eine <strong>Gefallenen-Gedenkstätte</strong>.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="section-label">V. Die Ludgerikirche – Außen &amp; Innen</div>
+  <div class="station-location">Am Markt 37 · Kirchenportal Nordseite und Innenraum</div>
+
+  <!-- 19 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">19</div>
+      <div class="station-title">Das Nordportal-Relief</div>
+      <span class="station-tag tag-schauen">👁 Schauen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Über dem Portal des nördlichen Querschiffs befindet sich ein frühgotisches Steinrelief. Was ist darauf dargestellt?</div>
+      <div class="hint">Die abgebildete Szene kennt man aus der Weihnachtsgeschichte – drei besondere Besucher spielen die Hauptrolle.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Das frühgotische Relief zeigt die <strong>Heiligen Drei Könige</strong> – die Anbetung der Weisen. Es ist ein wertvolles mittelalterliches Zeugnis an der Außenfassade der Kirche.</div>
+    </div>
+  </div>
+
+  <!-- 20 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">20</div>
+      <div class="station-title">Wie lang ist die Kirche?</div>
+      <span class="station-tag tag-schaetzen">📐 Schätzen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Schätzt die Länge der Ludgerikirche von außen – von der Westseite des Langhauses bis zur Ostseite des Chors. Wie viele Meter ist sie lang?</div>
+      <div class="hint">Geht einmal an der Längsseite entlang und zählt eure Schritte (ca. 0,75 m pro Schritt). Ein normales Einfamilienhaus ist etwa 10–12 m lang.</div>
+      <textarea class="answer-field" placeholder="Eure Schätzung in Metern …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Die Ludgerikirche ist mit <strong>rund 80 Metern Länge</strong> der größte erhaltene mittelalterliche Sakralbau Ostfrieslands – das entspricht fast der Länge eines Fußballfeldes!</div>
+    </div>
+  </div>
+
+  <!-- 21 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">21</div>
+      <div class="station-title">Die Kanzel – welches Jahr?</div>
+      <span class="station-tag tag-lesen">📜 Lesen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Die barocke Kanzel in der Ludgerikirche trägt eine sichtbare Jahreszahl. Welche?</div>
+      <div class="hint">Sucht die Kanzel im Hauptraum der Kirche. Die Zahl ist direkt an ihr angebracht.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Die Kanzel trägt die Jahreszahl <strong>1712</strong>.</div>
+    </div>
+  </div>
+
+  <!-- 22 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">22</div>
+      <div class="station-title">Der Schriftaltar – was steht auf den Flügeln?</div>
+      <span class="station-tag tag-schauen">👁 Schauen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Der protestantische Schriftaltar von 1582 hat Flügel. Was ist auf den Außenseiten dieser Flügel zu lesen?</div>
+      <div class="hint">Der Altar heißt nicht umsonst „Schriftaltar" – er enthält keine Heiligenbilder, sondern Texte. Geht nah heran.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Auf den Außenseiten der Flügel stehen <strong>die Zehn Gebote</strong> geschrieben. Auf der Innenseite sind die Abendmahlsworte in vergoldeten Lettern in mittelniederdeutscher Sprache zu lesen.</div>
+    </div>
+  </div>
+
+  <!-- 23 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">23</div>
+      <div class="station-title">Das Chorgestühl – Jahreszahl und Motiv</div>
+      <span class="station-tag tag-lesen">📜 Lesen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Das gotische Chorgestühl trägt an der nordöstlichen Seitenwange eine Inschrift mit einer Jahreszahl. Welche? Und was ist auf der nördlichen Seitenwange bildlich dargestellt?</div>
+      <div class="hint">Geht in den Hochchor und schaut an die äußeren Enden des Gestühls. Die Schnitzerei zeigt eine bekannte biblische Szene.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Die Inschrift nennt das Jahr <strong>1481</strong>. Auf der nördlichen Seitenwange ist <strong>die Kreuzigung Jesu</strong> dargestellt – mit Sonne und Mond in den Gewölben über den Kreuzesarmen. Die südliche Wange zeigt die Verkündigung des Engels Gabriel an Maria.</div>
+    </div>
+  </div>
+
+  <!-- 24 -->
+  <div class="station">
+    <div class="station-header">
+      <div class="station-number">24</div>
+      <div class="station-title">Wo steht die Orgel – genau?</div>
+      <span class="station-tag tag-schauen">👁 Schauen</span>
+    </div>
+    <div class="station-body">
+      <div class="question">Die meisten Orgeln stehen an der Westwand einer Kirche. Wo steht die Schnitger-Orgel in der Ludgerikirche – und wo befindet sich der separate Pedalturm?</div>
+      <div class="hint">Tretet in die Mitte des Kirchenraums und dreht euch um. Die Orgel ist nicht dort, wo ihr sie erwartet.</div>
+      <textarea class="answer-field" placeholder="Eure Antwort …"></textarea>
+      <div class="btn-row">
+        <button class="confirm-btn" onclick="confirmAnswer(this)">Bestätigen</button>
+        <button class="answer-toggle" onclick="toggleAnswer(this)" disabled>Lösung</button>
+        <span class="lock-hint">← zuerst Antwort bestätigen</span>
+        <span class="confirmed-badge">✓ Antwort gespeichert</span>
+      </div>
+      <div class="answer-box">Die Hauptwerke der Orgel stehen am <strong>südöstlichen Vierungspfeiler</strong> – also mitten im Kirchenraum, schräg auf das Querschiff ausgerichtet. Der <strong>Pedalturm steht separat im Querschiff</strong>, räumlich getrennt. Diese ungewöhnliche Aufstellung sorgt dafür, dass der Klang alle Raumteile erreicht.</div>
+    </div>
+  </div>
+
+  <div class="rule" style="margin-top: 60px;">✦</div>
+  <footer>
+    <p>Stadtrallye Norden · Vor-Ort-Fragen basierend auf verifizierten Quellen</p>
+    <p style="margin-top:6px;">norden-ludgeri.de · norder-stadtgeschichte.de · Wikipedia · Gezeitenkonzerte Ostfriesland · Stand 2026</p>
+    <p style="margin-top:6px;">Hinweis: Einzelne Details (z. B. Öffnungszeiten der Kirche) können sich ändern. Bitte vor Ort prüfen.</p>
+  </footer>
+
+</div>
+
+<script>
+  function confirmAnswer(btn) {
+    const body = btn.closest('.station-body');
+    const field = body.querySelector('.answer-field');
+    const toggleBtn = body.querySelector('.answer-toggle');
+    const lockHint = body.querySelector('.lock-hint');
+    const confirmedBadge = body.querySelector('.confirmed-badge');
+
+    // Nur bestätigen wenn etwas eingegeben wurde
+    if (!field.value.trim()) {
+      field.style.outline = '2px solid #c0392b';
+      field.placeholder = 'Bitte zuerst eine Antwort eingeben …';
+      setTimeout(() => { field.style.outline = ''; }, 1200);
+      return;
+    }
+
+    // Feld sperren
+    field.classList.add('locked');
+    field.setAttribute('readonly', true);
+
+    // Bestätigen-Button deaktivieren
+    btn.disabled = true;
+    btn.textContent = 'Bestätigt';
+
+    // Lösung freischalten
+    toggleBtn.classList.add('unlocked');
+    toggleBtn.removeAttribute('disabled');
+
+    // Hinweis tauschen
+    lockHint.classList.add('hidden');
+    confirmedBadge.classList.add('visible');
+  }
+
+  function toggleAnswer(btn) {
+    if (!btn.classList.contains('unlocked')) return;
+    const body = btn.closest('.station-body');
+    const box = body.querySelector('.answer-box');
+    const isVisible = box.classList.contains('visible');
+    box.classList.toggle('visible', !isVisible);
+    btn.textContent = isVisible ? 'Lösung' : 'Lösung verbergen';
+  }
+</script>
+</body>
+</html>
